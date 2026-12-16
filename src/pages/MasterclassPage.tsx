@@ -6,7 +6,7 @@ import { SectionLabel } from '@/components/SectionHeader';
 import { isMasterclassUpcoming, masterclass, masterclassWhatsAppUrl } from '@/data/masterclass';
 import { usePageMeta } from '@/lib/usePageMeta';
 
-function PromoVideo() {
+export function MasterclassVideo({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const start = () => {
@@ -14,7 +14,7 @@ function PromoVideo() {
     requestAnimationFrame(() => ref.current?.play().catch(() => undefined));
   };
   return (
-    <div className="relative aspect-[9/16] overflow-hidden rounded-3xl bg-black shadow-2xl shadow-black/30">
+    <div className={`relative aspect-[9/16] overflow-hidden rounded-3xl bg-black shadow-2xl shadow-black/30 ${className}`}>
       <video
         ref={ref}
         src={masterclass.video}
@@ -34,7 +34,7 @@ function PromoVideo() {
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-lime text-brand-navy shadow-xl shadow-black/40 transition-transform duration-300 group-hover:scale-110">
             <Play className="ml-1 h-7 w-7 fill-current" />
           </span>
-          <span className="text-sm font-semibold text-white">Watch: why this masterclass</span>
+          <span className="text-sm font-semibold text-white">Play · 1:26</span>
         </button>
       )}
     </div>
@@ -116,8 +116,36 @@ export function MasterclassPage() {
             </Reveal>
           </div>
           <Reveal delay={0.1}>
-            <div className="mx-auto w-full max-w-[340px]">
-              <PromoVideo />
+            <img
+              src={masterclass.flyer}
+              alt={masterclass.flyerAlt}
+              className="mx-auto w-full max-w-[460px] rounded-3xl shadow-2xl shadow-black/40 lg:rotate-[1.5deg]"
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* A word from the facilitator */}
+      <section className="bg-brand-cream-warm py-16 text-brand-navy lg:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 md:grid-cols-[300px_1fr] lg:grid-cols-[340px_1fr] lg:gap-16 lg:px-8">
+          <Reveal>
+            <MasterclassVideo className="mx-auto w-full max-w-[320px] md:max-w-none" />
+          </Reveal>
+          <Reveal delay={0.05}>
+            <div>
+              <SectionLabel>A word from your facilitator</SectionLabel>
+              <h2 className="mt-3 font-serif text-3xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-5xl text-balance">
+                Hear it from {masterclass.facilitator}.
+              </h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-brand-navy/80">
+                A short invitation, in his own words, on why your voice matters and what this masterclass is for.
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-navy/75">
+                He is the founder and convener of Stop The Cycle Initiative, and has carried its message from stages in Port Harcourt to the United Nations Office on Drugs and Crime in Vienna.
+              </p>
+              <Link to="/travels-and-tours" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-brand-emerald underline-offset-4 hover:underline">
+                See the Vienna journey
+              </Link>
             </div>
           </Reveal>
         </div>
@@ -152,9 +180,6 @@ export function MasterclassPage() {
                   ))}
                 </ul>
               </div>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <img src={masterclass.flyer} alt={masterclass.flyerAlt} loading="lazy" className="w-full rounded-3xl border border-brand-navy/10 shadow-xl shadow-brand-navy/10" />
             </Reveal>
           </div>
         </div>
