@@ -7,6 +7,7 @@ import { Button } from '@/components/Buttons';
 import { SectionLabel, SectionHeader } from '@/components/SectionHeader';
 import { programs } from '@/data/programs';
 import { currentSummit, isSummitUpcoming, summitThemes } from '@/data/summits';
+import { isMasterclassUpcoming, masterclass } from '@/data/masterclass';
 import { stories, impactMetrics } from '@/data/stories';
 import { summit2026Photos } from '@/data/summit2026';
 import { organization } from '@/data/organization';
@@ -59,6 +60,7 @@ const prefersReducedMotion = () =>
 export function HomePage() {
   usePageMeta();
   const summitUpcoming = isSummitUpcoming();
+  const masterclassUpcoming = isMasterclassUpcoming();
   const [activeHero, setActiveHero] = useState(0);
   const [paused, setPaused] = useState(prefersReducedMotion);
   // Phones: the program cards glide 1 → 4 and back on their own.
@@ -189,6 +191,27 @@ export function HomePage() {
             </div>
             <Link to="/events/register" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand-lime px-6 py-3 text-sm font-bold text-brand-navy transition-colors hover:bg-white">
               Register now
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* MASTERCLASS BAND — only until masterclass day ends */}
+      {masterclassUpcoming && (
+        <section aria-label={masterclass.title} className="bg-brand-lime text-brand-navy">
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+            <div className="flex items-center gap-4">
+              <img src={masterclass.videoPoster} alt="" className="hidden h-16 w-12 shrink-0 rounded-lg object-cover sm:block" />
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-emerald">Booking open · {masterclass.title}</p>
+                <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-brand-navy/85 sm:text-base">
+                  <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4 text-brand-emerald" />{masterclass.date} · {masterclass.time}</span>
+                  <span>With {masterclass.facilitator}</span>
+                </p>
+              </div>
+            </div>
+            <Link to={masterclass.path} className="inline-flex shrink-0 items-center justify-center rounded-full bg-brand-navy px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-navy-deep">
+              Book your seat
             </Link>
           </div>
         </section>
