@@ -2,8 +2,20 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { currentSummit, isSummitUpcoming } from '@/data/summits';
+import { isMasterclassUpcoming, masterclass } from '@/data/masterclass';
 
-const DISMISS_KEY = 'stc-summit-bar-dismissed';
+/** What the bar promotes right now: the summit first, then the masterclass, else nothing. */
+function currentPromo() {
+  if (isSummitUpcoming()) {
+    return { key: 'summit', label: 'Global Summit 2026', detail: `${currentSummit.shortDate} · ${currentSummit.time} · ${currentSummit.venue}`, cta: 'Register', to: '/events/register' };
+  }
+  if (isMasterclassUpcoming()) {
+    return { key: 'masterclass', label: masterclass.shortTitle, detail: `${masterclass.shortDate} · ${masterclass.time} · ${masterclass.fee}`, cta: 'Book', to: masterclass.path };
+  }
+  return null;
+}
+
+const DISMISS_KEY = 'stc-promo-bar-dismissed';
 
 function readDismissed() {
   try {
@@ -27,7 +39,8 @@ export function SummitBar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  if (dismissed || !isSummitUpcoming() || location.pathname === '/events/register') return null;
+  const promo = currentPromo();
+  if (dismissed || !promo || location.pathname === promo.to) return null;
 
   const dismiss = () => {
     setDismissed(true);
@@ -49,19 +62,19 @@ export function SummitBar() {
       >
         <div className="mx-auto flex max-w-3xl items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-lime">Global Summit 2026</p>
-            <p className="truncate text-sm font-semibold">{currentSummit.shortDate} · {currentSummit.time} · {currentSummit.venue}</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-lime">{promo.label}</p>
+            <p className="truncate text-sm font-semibold">{promo.detail}</p>
           </div>
           <Link
-            to="/events/register"
+            to={promo.to}
             className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-brand-lime px-4 text-sm font-bold text-brand-navy"
           >
-            Register
+            {promo.cta}
           </Link>
           <button
             type="button"
             onClick={dismiss}
-            aria-label="Hide summit banner"
+            aria-label="Hide banner"
             className="flex h-11 w-9 shrink-0 items-center justify-center text-white/70 hover:text-white"
           >
             <X className="h-4 w-4" />

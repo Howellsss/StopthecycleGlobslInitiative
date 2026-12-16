@@ -5,6 +5,7 @@ import { Reveal, StaggerGroup, StaggerItem } from '@/components/Reveal';
 import { Button } from '@/components/Buttons';
 import { events, featuredEvent, type EventItem } from '@/data/events';
 import { currentSummit, isSummitUpcoming } from '@/data/summits';
+import { isMasterclassUpcoming, masterclass } from '@/data/masterclass';
 import { PageHero } from '@/components/PageHero';
 import { usePageMeta } from '@/lib/usePageMeta';
 
@@ -39,6 +40,31 @@ export function EventsPage() {
       {/* Filter + Events */}
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Masterclass — only until masterclass day ends */}
+          {isMasterclassUpcoming() && (
+            <Reveal>
+              <div className="mb-10 overflow-hidden rounded-3xl bg-brand-navy text-white lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+                <div className="flex items-center justify-center bg-brand-navy-deep p-5 sm:p-8 lg:p-10">
+                  <img src={masterclass.flyer} alt={masterclass.flyerAlt} className="max-h-[640px] w-full rounded-xl object-contain" />
+                </div>
+                <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-14">
+                  <span className="text-xs font-bold uppercase tracking-widest text-brand-lime">Masterclass · Booking open</span>
+                  <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight tracking-[-0.04em] md:text-4xl">{masterclass.title}</h2>
+                  <p className="mt-5 text-base leading-relaxed text-white/80">{masterclass.tagline}</p>
+                  <div className="mt-6 flex flex-col gap-3 text-sm text-white/85">
+                    <div className="flex items-start gap-3"><Calendar className="mt-0.5 h-4 w-4 shrink-0 text-brand-lime" /><span>{masterclass.date} · {masterclass.time}</span></div>
+                    <div className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-lime" /><span>{masterclass.format} · {masterclass.fee}</span></div>
+                  </div>
+                  <div className="mt-8">
+                    <Link to={masterclass.path} className="inline-flex items-center justify-center rounded-full bg-brand-lime px-7 py-3.5 text-sm font-bold text-brand-navy transition-colors hover:bg-white">
+                      Book your seat
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          )}
+
           {/* Featured event */}
           <Reveal>
             <div className="mb-16 overflow-hidden rounded-3xl border border-brand-navy/8 bg-brand-cream lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">

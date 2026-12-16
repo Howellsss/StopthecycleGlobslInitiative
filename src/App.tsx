@@ -12,6 +12,7 @@ import { RegistrationPage } from '@/pages/RegistrationPage';
 import { FounderSnippetsPage } from '@/pages/FounderSnippetsPage';
 import { Summit2026Page } from '@/pages/Summit2026Page';
 import { TravelsPage } from '@/pages/TravelsPage';
+import { MasterclassPage } from '@/pages/MasterclassPage';
 import { NotFound } from '@/components/NotFound';
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
           <Route path="summits" element={<SummitPage />} />
           <Route path="stcgs2026" element={<Summit2026Page />} />
           <Route path="travels-and-tours" element={<TravelsPage />} />
+          <Route path="masterclass" element={<MasterclassPage />} />
           <Route path="events" element={<EventsPage />} />
           <Route path="events/register" element={<RegistrationPage />} />
           <Route path="gallery" element={<GalleryPage />} />
